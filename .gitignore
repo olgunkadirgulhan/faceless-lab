@@ -3,3 +3,5 @@ node_modules/
 .hyperframes/
 capture/
 *.mp4
+output/
+__pycache__/

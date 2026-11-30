@@ -1,0 +1,94 @@
+name: videos
+# Faceless Lab: Short her gün 17:30 UTC (NY 12:30), uzun video Pzt/Çar/Cum 15:00 UTC (NY 10:00).
+# LAUNCH=on değişkeni açılana kadar zamanlı üretim yok (elle çalıştırma her zaman çalışır).
+on:
+  schedule:
+    - cron: "30 17 * * *"
+    - cron: "0 15 * * 1,3,5"
+    - cron: "45 19 * * *"        # yedek (GitHub zamanlayıcı bazen atlar; --auto aynı gün ikinciyi atlar)
+    - cron: "30 18 * * 1,3,5"    # uzun video yedeği
+  workflow_dispatch:
+    inputs:
+      kind:
+        type: choice
+        options: [short, long]
+        default: short
+      pillar:
+        description: boş = sıradaki sütun
+        type: choice
+        options: ["", tutorial, teardown, money, compare]
+        default: ""
+      no_upload:
+        description: Sadece render, yükleme yapma
+        type: boolean
+        default: false
+      privacy:
+        type: choice
+        options: ["", private, unlisted, public]
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+jobs:
+  make:
+    if: github.event_name != 'schedule' || vars.LAUNCH == 'on'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      KIND: ${{ inputs.kind || ((github.event.schedule == '0 15 * * 1,3,5' || github.event.schedule == '30 18 * * 1,3,5') && 'long' || 'short') }}
+      HYPERFRAMES_NO_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-dejavu-core fonts-inter || sudo apt-get install -y -q ffmpeg fonts-dejavu-core
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/kokoro
+            ~/.cache/hyperframes
+            ~/.npm
+          key: lab-cache-v1
+      - name: Video üret ve yükle
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_CHANNEL_ID: ${{ secrets.YT_CHANNEL_ID }}
+          YT_PRIVACY: ${{ inputs.privacy || vars.YT_PRIVACY }}
+        run: python run.py --kind "$KIND" ${{ inputs.pillar && format('--pillar {0}', inputs.pillar) || '' }} ${{ inputs.no_upload && '--no-upload' || '' }} ${{ github.event_name == 'schedule' && '--auto' || '' }}
+      - name: İnceleme için sakla
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: video-${{ github.run_id }}
+          path: |
+            output/*/video.mp4
+            output/*/thumb.png
+            output/*/script.json
+          retention-days: 7
+          if-no-files-found: ignore
+      - name: Kayıt
+        if: always()
+        run: |
+          git config user.name "lab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          python3 tools/push_state.py "video: $(date -u +%F-%H%M)" history.json first_questions.json
+      - name: İlk yorum
+        if: success() && !inputs.no_upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run comments.yml -R ${{ github.repository }} || true
