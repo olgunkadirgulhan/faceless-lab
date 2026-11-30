@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root { --bg: #0b0a1a; --card: #1a1730; --ink: #ffffff; --mute: #a9a6c8; --pink: #ff3d81; --orange: #ff6a2b; --peach: #fdba74; --font-display: system-ui, sans-serif; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+      #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: var(--font-display); color: var(--ink);
+        background: radial-gradient(60% 70% at 85% 10%, rgba(255,61,129,.22), transparent 70%), radial-gradient(50% 60% at 10% 100%, rgba(255,106,43,.18), transparent 70%), var(--bg); }
+      .scene { position: absolute; inset: 0; }
+      .grad { background: linear-gradient(90deg, var(--orange), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .step { position: absolute; left: 110px; top: 110px; display: block; font-size: 34px; font-weight: 800; letter-spacing: .12em; color: var(--peach); }
+      .h { position: absolute; left: 110px; top: 165px; width: 640px; display: block; font-size: 76px; font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; }
+      .sub { position: absolute; left: 110px; width: 620px; display: block; font-size: 34px; font-weight: 600; line-height: 1.3; color: var(--mute); }
+      .browser { position: absolute; left: 820px; top: 150px; width: 1000px; height: 650px; display: block; border-radius: 24px; overflow: hidden; background: #000;
+        box-shadow: 0 40px 90px rgba(0,0,0,.6), 0 0 0 2px rgba(255,255,255,.08); }
+      .bar { position: absolute; left: 0; right: 0; top: 0; height: 46px; background: #222036; }
+      .dot { position: absolute; top: 16px; width: 14px; height: 14px; border-radius: 50%; }
+      .url { position: absolute; left: 110px; top: 9px; width: 520px; height: 28px; border-radius: 14px; background: #34314e; font-size: 17px; line-height: 28px; padding-left: 18px; color: #d9d6f2; }
+      .shot { position: absolute; left: 0; top: 46px; width: 1000px; height: 604px; overflow: hidden; }
+      .shot img { position: absolute; left: 0; top: 0; width: 1000px; height: 562px; display: block; }
+      .hl { position: absolute; display: block; border: 6px solid var(--pink); border-radius: 18px; box-shadow: 0 0 40px rgba(255,61,129,.6); }
+      #typebox { position: absolute; left: 860px; top: 820px; width: 920px; height: 110px; display: block; border-radius: 22px; background: var(--card); border: 3px solid var(--orange); font-size: 36px; font-weight: 700; line-height: 104px; padding: 0 34px; overflow: hidden; white-space: nowrap; }
+      #typed { display: inline-block; overflow: hidden; vertical-align: top; white-space: nowrap; }
+      .phone { position: absolute; display: block; border-radius: 46px; border: 12px solid #111; box-shadow: 0 40px 90px rgba(0,0,0,.6); background: #000; }
+      .vid { position: absolute; object-fit: cover; }
+      #cap { position: absolute; left: 0; right: 0; bottom: 56px; text-align: center; }
+      .cl { position: absolute; left: 50%; bottom: 0; width: 1500px; margin-left: -750px; text-align: center; font-size: 40px; font-weight: 800; }
+      .cl span { background: rgba(11,10,26,.82); padding: 10px 26px; border-radius: 14px; }
+      .chk { display: block; font-size: 52px; font-weight: 800; margin-bottom: 22px; }
+      .chk b { color: #4ade80; margin-right: 18px; }
+      #ctaBtn { position: absolute; left: 50%; top: 520px; width: 1000px; margin-left: -500px; height: 140px; display: block; border-radius: 80px; text-align: center; line-height: 140px; font-size: 54px; white-space: nowrap; font-weight: 900; background: linear-gradient(90deg, var(--orange), var(--pink)); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="57" data-width="1920" data-height="1080">
+
+      <!-- A: hook 0-7.6 -->
+      <div id="sA" class="clip scene" data-start="0" data-duration="7.6" data-track-index="0">
+        <div class="phone" id="phA" style="left: 1180px; top: 70px; width: 530px; height: 940px;"></div>
+        <div class="h" id="aH" style="top: 300px; width: 900px; font-size: 104px;">One sentence.<br /><span class="grad">This cartoon.</span></div>
+        <div class="sub" id="aS" style="top: 560px; width: 900px;">No drawing · no editing · no animation skills</div>
+      </div>
+      <video id="vA" class="clip vid" src="assets/fennec-10-stil.mp4" muted data-start="0" data-duration="7.6" data-track-index="1" style="left: 1192px; top: 82px; width: 506px; height: 916px; border-radius: 34px;"></video>
+
+      <!-- B: step 1 7.6-13.2 -->
+      <div id="sB" class="clip scene" data-start="7.6" data-duration="5.6" data-track-index="0">
+        <div class="step">STEP 1</div>
+        <div class="h">Type your idea.</div>
+        <div class="sub" style="top: 350px;">One sentence is enough.</div>
+        <div class="browser" id="brB"><div class="bar"><div class="dot" style="left:20px;background:#ff5f57"></div><div class="dot" style="left:44px;background:#febc2e"></div><div class="dot" style="left:68px;background:#28c840"></div><div class="url">fennecvideo.com</div></div>
+          <div class="shot"><img id="imB" src="assets/scroll-000.png" alt="" /></div></div>
+        <div id="typebox"><span id="typed">a cat and a dog fight over the last slice of pizza</span></div>
+      </div>
+
+      <!-- C: step 2 13.2-22.6 -->
+      <div id="sC" class="clip scene" data-start="13.2" data-duration="9.4" data-track-index="0">
+        <div class="step">STEP 2</div>
+        <div class="h">Pick a format &amp; length.</div>
+        <div class="sub" style="top: 430px;">15 seconds → 5 minutes<br />Vertical for Shorts · horizontal for YouTube</div>
+        <div class="browser" id="brC"><div class="bar"><div class="dot" style="left:20px;background:#ff5f57"></div><div class="dot" style="left:44px;background:#febc2e"></div><div class="dot" style="left:68px;background:#28c840"></div><div class="url">fennecvideo.com</div></div>
+          <div class="shot"><img id="imC" src="assets/scroll-045.png" alt="" /></div></div>
+      </div>
+
+      <!-- D: step 3 22.6-30.5 -->
+      <div id="sD" class="clip scene" data-start="22.6" data-duration="7.9" data-track-index="0">
+        <div class="step">STEP 3</div>
+        <div class="h">Choose a voice.</div>
+        <div class="sub" style="top: 350px;">Natural AI voice — or record your own once.</div>
+        <div class="browser" id="brD"><div class="bar"><div class="dot" style="left:20px;background:#ff5f57"></div><div class="dot" style="left:44px;background:#febc2e"></div><div class="dot" style="left:68px;background:#28c840"></div><div class="url">fennecvideo.com</div></div>
+          <div class="shot"><img id="imD" src="assets/scroll-022.png" alt="" /></div></div>
+      </div>
+
+      <!-- E: create 30.5-38.7 -->
+      <div id="sE" class="clip scene" data-start="30.5" data-duration="8.2" data-track-index="0">
+        <div class="h" style="top: 120px;">Hit <span class="grad">Create.</span></div>
+        <div id="chks" style="position:absolute; left:110px; top:300px; display:block;">
+          <div class="chk"><b>✓</b>Script</div><div class="chk"><b>✓</b>Voiceover</div><div class="chk"><b>✓</b>Images</div><div class="chk"><b>✓</b>Word-by-word captions</div><div class="chk"><b>✓</b>The edit</div>
+        </div>
+        <div class="phone" style="left: 760px; top: 180px; width: 1060px; height: 620px; border-radius: 30px;"></div>
+      </div>
+      <video id="vE" class="clip vid" src="assets/fennec-yatay-ornek.mp4" muted data-start="30.5" data-duration="8.2" data-track-index="1" style="left: 772px; top: 192px; width: 1036px; height: 596px; border-radius: 20px;"></video>
+
+      <!-- F: proof 38.7-46.6 -->
+      <div id="sF" class="clip scene" data-start="38.7" data-duration="7.9" data-track-index="0">
+        <div class="step">SAME FORMATS WE USE</div>
+        <div class="h">Paw Rivals:<br /><span class="grad">200K+ views / week</span></div>
+        <div class="sub" style="top: 420px;">Our own channel, made with these formats.</div>
+        <div class="browser" id="brF"><div class="bar"><div class="dot" style="left:20px;background:#ff5f57"></div><div class="dot" style="left:44px;background:#febc2e"></div><div class="dot" style="left:68px;background:#28c840"></div><div class="url">fennecvideo.com</div></div><div class="shot"><img id="imF" src="assets/scroll-000.png" alt="" /></div></div>
+      </div>
+      
+
+      <!-- G: CTA 46.6-57 -->
+      <div id="sG" class="clip scene" data-start="46.6" data-duration="10.4" data-track-index="0">
+        <div id="gH" style="position:absolute; left:0; right:0; top:250px; text-align:center; font-size:84px; font-weight:900; letter-spacing:-0.03em; display:block;">Full tutorial: <span class="grad">a faceless channel, daily</span></div>
+        <div id="ctaBtn">Try it free → fennecvideo.com</div>
+        <div id="gS" style="position:absolute; left:0; right:0; top:730px; text-align:center; font-size:40px; font-weight:700; color:var(--mute); display:block;">Link in the description</div>
+      </div>
+
+      <!-- captions -->
+      <div id="k1" class="clip cl" data-start="0.3" data-duration="7.2" data-track-index="2" style="bottom:56px"><span>This cartoon took me one sentence to make.</span></div>
+      <div id="k2" class="clip cl" data-start="7.8" data-duration="5.3" data-track-index="2" style="bottom:56px"><span>Go to fennecvideo.com and type your idea.</span></div>
+      <div id="k5" class="clip cl" data-start="30.7" data-duration="7.9" data-track-index="2" style="bottom:56px"><span>All done for you, in a few minutes.</span></div>
+
+      <audio id="vo1" src="assets/vo/s1.wav" data-start="0.3" data-duration="7.08" data-track-index="4"></audio>
+      <audio id="vo2" src="assets/vo/s2.wav" data-start="7.8" data-duration="5.14" data-track-index="4"></audio>
+      <audio id="vo3" src="assets/vo/s3.wav" data-start="13.4" data-duration="8.98" data-track-index="4"></audio>
+      <audio id="vo4" src="assets/vo/s4.wav" data-start="22.8" data-duration="7.53" data-track-index="4"></audio>
+      <audio id="vo5" src="assets/vo/s5.wav" data-start="30.7" data-duration="7.83" data-track-index="4"></audio>
+      <audio id="vo6" src="assets/vo/s6.wav" data-start="38.9" data-duration="7.47" data-track-index="4"></audio>
+      <audio id="vo7" src="assets/vo/s7.wav" data-start="46.8" data-duration="8.3" data-track-index="4"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const up = (sel, t) => tl.fromTo(sel, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out", stagger: 0.12 }, t);
+      up(["#aH", "#aS"], 0.2);
+      [[7.6, "#sB"], [13.2, "#sC"], [22.6, "#sD"], [38.7, "#sF"]].forEach(([t, s]) => {
+        up([s + " .step", s + " .h", s + " .sub"], t + 0.1);
+      });
+      tl.fromTo("#brB", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 7.7);
+      tl.fromTo("#brC", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 13.3);
+      tl.fromTo("#brD", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 22.7);
+      tl.fromTo("#imB", { scale: 1 }, { scale: 1.35, transformOrigin: "20% 30%", duration: 5, ease: "sine.inOut" }, 8.2);
+      tl.fromTo("#imC", { scale: 1, y: 0 }, { scale: 1.25, y: -40, transformOrigin: "50% 40%", duration: 8.5, ease: "sine.inOut" }, 13.8);
+      tl.fromTo("#imD", { scale: 1 }, { scale: 1.3, transformOrigin: "50% 60%", duration: 7, ease: "sine.inOut" }, 23.2);
+      tl.fromTo("#typed", { width: 0 }, { width: 860, duration: 2.6, ease: "none" }, 9.4);
+      tl.fromTo("#chks .chk", { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, stagger: 0.7, ease: "back.out(2)" }, 31.6);
+      up(["#gH", "#ctaBtn", "#gS"], 46.8);
+      tl.to("#ctaBtn", { scale: 1.05, duration: 0.6, yoyo: true, repeat: 7, ease: "sine.inOut" }, 48.5);
+      tl.fromTo("#brF", { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, 38.8);
+      tl.fromTo("#imF", { scale: 1 }, { scale: 2.1, transformOrigin: "30% 92%", duration: 2.5, ease: "power2.inOut" }, 39.6);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+.tts/
+node_modules/
+.hyperframes/
+capture/
+*.mp4
