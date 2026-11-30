@@ -121,7 +121,7 @@ def write(kind, history, pillar=None):
                  "final title scene with a question for the comments.")
     else:
         shape = ("YouTube SHORT vertical, 35-55 seconds: 6-9 scenes. First scene = strongest hook (stat or title) in "
-                 "under 2 seconds of speech. One idea only, fast payoff, last scene a cta or a comment question.")
+                 "under 2 seconds of speech. One idea only, fast payoff, last scene a cta whose vo says the link is in our channel profile (fennecvideo.com).")
     prompt = f"""You write videos for the YouTube channel "Faceless Lab" (build & grow a faceless YouTube channel).
 Audience: US/UK beginners who want to start a faceless or AI-animated channel. Pillar for this video: {pillar}.
 {PILLARS[pillar]}

@@ -94,7 +94,7 @@ def main():
     # ilk yorum sorusu auto_reply için
     q = load(ROOT / 'first_questions.json', {})
     if script.get('first_comment'):
-        q[vid] = script['first_comment']
+        q[vid] = script['first_comment'] + ('\n\n🎬 Try it free: https://fennecvideo.com' if a.kind == 'long' else '')
         (ROOT / 'first_questions.json').write_text(json.dumps(q, indent=1, ensure_ascii=False) + '\n')
 
 
