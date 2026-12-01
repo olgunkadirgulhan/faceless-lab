@@ -74,10 +74,10 @@ SCENE_DOC = """Scene types (JSON objects, field "t"):
 
 
 def _post(prompt, temp=0.9):
-    key = os.environ['GEMINI_API_KEY']
+    keys = [k for k in (os.environ.get('GEMINI_API_KEY'), os.environ.get('GEMINI_API_KEY_2')) if k]
     last = None
     for model in MODELS:
-        for _ in range(2):
+        for key in keys:
             try:
                 r = requests.post(f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
                                   params={'key': key}, timeout=180, json={
