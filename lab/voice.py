@@ -25,8 +25,8 @@ def model():
     return _k
 
 
-def say(text, out, speed=1.05):
-    samples, sr = model().create(text, voice=VOICE, speed=speed, lang='en-us')
+def say(text, out, speed=1.05, voice=None, lang='en-us'):
+    samples, sr = model().create(text, voice=voice or VOICE, speed=speed, lang=lang)
     samples = np.asarray(samples, dtype=np.float32)
     peak = float(np.max(np.abs(samples))) or 1.0
     sf.write(out, samples * (0.89 / peak), sr)

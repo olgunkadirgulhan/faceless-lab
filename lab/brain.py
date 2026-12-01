@@ -111,8 +111,15 @@ def pick_pillar(kind, history):
     return LONG_ROTATION[sum(1 for h in history if h.get('kind') == 'long') % len(LONG_ROTATION)]
 
 
-def write(kind, history, pillar=None):
+def write(kind, history, pillar=None, st=None):
+    from lab import style as S
     pillar = pillar or pick_pillar(kind, history)
+    st = st or S.pick(kind, history)
+    cast = st.get('cast') or []
+    who = ' '.join(f'Character {"ab"[k]} = {S.CAST[c]["name"]}, {S.CAST[c]["desc"]}.' for k, c in enumerate(cast))
+    fmt = (f"FORMAT for this Short (must follow, makes it look different from our other Shorts): {S.SHORT_FORMATS[st['format']][1]}" if kind == 'short' else '')
+    host = (f"On-screen cartoon host(s) narrate in first person, in their own personality (clearly fictional cartoon characters; never claim real-life experiences, earnings or results). {who} "
+            'Give every scene a field "who": "a" or "b" (the speaker).')
     used = [h['title'] for h in history][-80:]
     if kind == 'long':
         shape = ("LONG-FORM horizontal video, 6-9 minutes: 32-45 scenes. Structure: hook (title + clip or stat, promise "
@@ -126,6 +133,8 @@ def write(kind, history, pillar=None):
 Audience: US/UK beginners who want to start a faceless or AI-animated channel. Pillar for this video: {pillar}.
 {PILLARS[pillar]}
 {shape}
+{fmt}
+{host}
 {POLICY}
 {FACTS}
 SHOT_KEYS: {list(SHOTS)} (hero=homepage idea box, features=what you can make, templates=format gallery,
@@ -139,7 +148,10 @@ Return JSON: {{"topic":"...","title":"YouTube title ≤70 chars, honest, searcha
 "tags":["8-12 tags"],"first_comment":"a question to viewers","scenes":[...]}}"""
     s = _obj(_post(prompt))
     s = review(s)
-    s['pillar'], s['kind'] = pillar, kind
+    s['pillar'], s['kind'], s['style'] = pillar, kind, st
+    for x in s.get('scenes', []):
+        if isinstance(x, dict) and x.get('who') not in ('a', 'b'):
+            x['who'] = 'a'
     validate(s)
     return s
 

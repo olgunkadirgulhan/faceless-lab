@@ -11,7 +11,7 @@ CSS = """
 :root{--bg:#0b0a1a;--card:#1a1730;--ink:#fff;--mute:#a9a6c8;--pink:#ff3d81;--orange:#ff6a2b;--peach:#fdba74;--green:#4ade80}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{margin:0;width:__W__px;height:__H__px;overflow:hidden;background:var(--bg)}
-#root{width:100%;height:100%;position:relative;overflow:hidden;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+#root{width:100%;height:100%;position:relative;overflow:hidden;font-family:var(--font);color:var(--ink);background:var(--bg)}
 #glow1,#glow2{position:absolute;display:block;border-radius:50%;opacity:.55}
 #glow1{width:900px;height:900px;right:-250px;top:-350px;background:radial-gradient(circle,rgba(255,61,129,.75),rgba(255,61,129,0) 70%)}
 #glow2{width:800px;height:800px;left:-300px;bottom:-100px;background:radial-gradient(circle,rgba(255,106,43,.6),rgba(255,106,43,0) 70%)}
@@ -22,7 +22,7 @@ html,body{margin:0;width:__W__px;height:__H__px;overflow:hidden;background:var(-
 .h{display:block;font-size:var(--fh);font-weight:900;line-height:1.04;letter-spacing:-.03em}
 .sub{display:block;font-size:var(--fs);font-weight:600;line-height:1.3;color:var(--mute);margin-top:26px}
 .items{display:block;margin-top:36px}
-.it{display:block;font-size:var(--fi);font-weight:800;margin-bottom:22px;padding:18px 28px;border-radius:20px;background:rgba(26,23,48,.85);border:2px solid rgba(255,255,255,.08)}
+.it{display:block;font-size:var(--fi);font-weight:800;margin-bottom:22px;padding:18px 28px;border-radius:20px;background:var(--card);border:2px solid rgba(255,255,255,.08)}
 .it b{color:var(--green);margin-right:18px}
 .big{display:block;font-size:var(--fb);font-weight:900;line-height:1;letter-spacing:-.04em}
 .num{display:inline-block;font-size:var(--fk);font-weight:900;color:#fff;background:linear-gradient(90deg,var(--orange),var(--pink));border-radius:999px;padding:10px 30px;margin-bottom:26px}
@@ -35,13 +35,15 @@ html,body{margin:0;width:__W__px;height:__H__px;overflow:hidden;background:var(-
 .phone{position:absolute;display:block;border-radius:46px;border:12px solid #111;box-shadow:0 40px 90px rgba(0,0,0,.6);background:#000}
 .vid{position:absolute;object-fit:cover}
 .cols{position:absolute;display:block}
-.col{position:absolute;top:0;display:block;border-radius:28px;padding:30px;background:rgba(26,23,48,.85);border:3px solid rgba(255,255,255,.08)}
+.col{position:absolute;top:0;display:block;border-radius:28px;padding:30px;background:var(--card);border:3px solid rgba(255,255,255,.08)}
 .col .lab{display:block;font-size:var(--fi);font-weight:900;margin-bottom:24px}
-.col .ci{display:block;font-size:var(--fc);font-weight:700;color:#e6e4ff;margin-bottom:16px}
+.col .ci{display:block;font-size:var(--fc);font-weight:700;color:var(--ink);margin-bottom:16px}
 .vs{position:absolute;display:block;font-size:var(--fh);font-weight:900}
 .cta{position:absolute;display:block;text-align:center;border-radius:90px;font-weight:900;background:linear-gradient(90deg,var(--orange),var(--pink));white-space:nowrap}
 .cap{position:absolute;left:0;right:0;display:block;text-align:center}
-.cap span{display:inline-block;font-size:var(--fcap);font-weight:800;background:rgba(11,10,26,.85);padding:10px 26px;border-radius:14px;max-width:90%}
+.cap span{display:inline-block;font-size:var(--fcap);font-weight:800;color:var(--capink);background:var(--capbg);padding:10px 26px;border-radius:14px;max-width:90%}
+.av{position:absolute;display:block}
+.av .nm{position:absolute;left:0;right:0;bottom:-34px;text-align:center;font-size:24px;font-weight:800;color:var(--ink)}
 .brand{position:absolute;display:block;font-size:26px;font-weight:900;letter-spacing:.1em;opacity:.7}
 """
 
@@ -50,13 +52,15 @@ LAND = {'W': 1920, 'H': 1080, 'vars': '--fk:30px;--fh:80px;--fs:36px;--fi:40px;-
         'browser': 'left:850px;top:150px;width:980px;height:640px', 'phone': (1240, 70, 500, 900),
         'cols': 'left:110px;top:430px;width:1700px;height:470px', 'colw': 800, 'cap': 'bottom:50px',
         'cta': 'left:460px;top:560px;width:1000px;height:150px;font-size:58px;line-height:150px',
-        'brand': 'right:60px;top:44px'}
+        'brand': 'right:60px;top:44px',
+        'av': ['left:40px;top:840px;width:170px;height:153px', 'left:1710px;top:840px;width:170px;height:153px']}
 PORT = {'W': 1080, 'H': 1920, 'vars': '--fk:34px;--fh:84px;--fs:40px;--fi:40px;--fb:240px;--fc:36px;--fcap:46px',
-        'txt': 'left:140px;top:400px;width:800px', 'txtwide': 'left:140px;top:440px;width:800px',
+        'txt': 'left:140px;top:520px;width:800px', 'txtwide': 'left:140px;top:540px;width:800px',
         'browser': 'left:140px;top:860px;width:800px;height:560px', 'phone': (330, 900, 420, 720),
         'cols': 'left:140px;top:680px;width:800px;height:820px', 'colw': 460, 'cap': 'bottom:430px',
         'cta': 'left:140px;top:1000px;width:800px;height:140px;font-size:44px;line-height:140px',
-        'brand': 'left:140px;top:320px'}
+        'brand': 'left:140px;top:488px',
+        'av': ['left:760px;top:200px;width:260px;height:234px', 'left:120px;top:200px;width:260px;height:234px']}
 
 
 def e(s):
@@ -130,7 +134,11 @@ def captions(text, start, dur, max_words=6):
 
 
 def build(script, durs, out_dir, port):
+    from lab import style as S
     L = PORT if port else LAND
+    st = script.get('style') or {'look': 'neon', 'cast': []}
+    look = S.LOOKS[st['look']]
+    cast = st.get('cast') or []
     out = Path(out_dir)
     (out / 'assets').mkdir(parents=True, exist_ok=True)
     for f in ('hyperframes.json', 'meta.json'):
@@ -143,8 +151,14 @@ def build(script, durs, out_dir, port):
     t = 0.25
     for i, (sc, d) in enumerate(zip(script['scenes'], durs)):
         sd = round(d + GAP, 3)
+        av = ''
+        if cast:
+            w = 1 if (sc.get('who') == 'b' and len(cast) > 1) else 0
+            av = (f'<div class="av" id="av{i}" style="{L["av"][w]}">{S.avatar_svg(cast[w])}<div class="nm">{e(S.CAST[cast[w]]["name"])}</div></div>')
+            tl.append(f'tl.fromTo("#av{i}",{{y:30,opacity:0}},{{y:0,opacity:1,duration:.35,ease:"back.out(2)"}},{t:.3f});')
+            tl.append(f'tl.fromTo("#av{i} .mouth",{{scaleY:1}},{{scaleY:.25,transformOrigin:"50% 50%",duration:.13,repeat:{max(1, int(d / .13) // 2 * 2 - 1)},yoyo:true,ease:"none"}},{t + 0.1:.3f});')
         body.append(f'<div id="s{i}" class="clip scene" data-start="{t:.3f}" data-duration="{sd}" data-track-index="0">'
-                    f'{scene_html(i, sc, L, port)}</div>')
+                    f'{scene_html(i, sc, L, port)}{av}</div>')
         audio.append(f'<audio id="vo{i}" src="assets/vo/s{i}.wav" data-start="{t + 0.1:.3f}" data-duration="{d:.3f}" data-track-index="4"></audio>')
         tl.append(f'up("#s{i} .a",{t + 0.05:.3f});')
         if sc['t'] in ('bullets', 'compare'):
@@ -176,7 +190,7 @@ def build(script, durs, out_dir, port):
 <html lang="en" data-resolution="{'portrait' if port else 'landscape'}">
 <head><meta charset="UTF-8" /><meta name="viewport" content="width={L['W']}, height={L['H']}" />
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<style>{CSS.replace('__W__', str(L['W'])).replace('__H__', str(L['H']))} #root{{{L['vars']}}}</style></head>
+<style>{CSS.replace('__W__', str(L['W'])).replace('__H__', str(L['H']))} #root{{{L['vars']};{look['vars']};--font:{look['font']}}} body{{background:var(--bg)}} html,body{{background:{look['vars'].split('--bg:')[1].split(';')[0]}}} {S.BG_CSS[look['bg']]} {S.CAP_CSS[look['cap']]} {'' if look['bg'] == 'glow' else '#glow1,#glow2{display:none}'}</style></head>
 <body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="{total}" data-width="{L['W']}" data-height="{L['H']}">
 <div id="glow1"></div><div id="glow2"></div>
@@ -188,7 +202,7 @@ def build(script, durs, out_dir, port):
 <script>
 window.__timelines = window.__timelines || {{}};
 const tl = gsap.timeline({{ paused: true }});
-const up = (sel, t, st) => tl.fromTo(sel, {{ y: 40, opacity: 0 }}, {{ y: 0, opacity: 1, duration: 0.45, ease: "power3.out", stagger: st || 0.12 }}, t);
+const up = (sel, t, st) => tl.fromTo(sel, {S.ANIM[look['anim']]}, {{ x: 0, y: 0, scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.45, ease: "power3.out", stagger: st || 0.12 }}, t);
 tl.fromTo("#glow1", {{ x: 0, y: 0 }}, {{ x: -260, y: 160, duration: {total}, ease: "sine.inOut" }}, 0);
 tl.fromTo("#glow2", {{ x: 0 }}, {{ x: 300, duration: {total}, ease: "sine.inOut" }}, 0);
 {chr(10).join(tl)}

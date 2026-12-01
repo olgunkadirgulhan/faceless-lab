@@ -48,11 +48,19 @@ def main():
 
     script = load(a.script, None) if a.script else brain.write(a.kind, history, a.pillar)
     script.setdefault('kind', a.kind)
-    print('TITLE:', script['title'], '| pillar:', script.get('pillar'), '| scenes:', len(script['scenes']), flush=True)
+    print('TITLE:', script['title'], '| pillar:', script.get('pillar'), '| style:', script.get('style'), '| scenes:', len(script['scenes']), flush=True)
 
     from lab import voice
     (out / 'assets' / 'vo').mkdir(parents=True, exist_ok=True)
-    durs = [voice.say(sc['vo'], out / 'assets' / 'vo' / f's{i}.wav') for i, sc in enumerate(script['scenes'])]
+    from lab import style as S
+    cast = (script.get('style') or {}).get('cast') or []
+
+    def spk(sc):
+        if not cast:
+            return {}
+        c = S.CAST[cast[1 if (sc.get('who') == 'b' and len(cast) > 1) else 0]]
+        return {'voice': c['voice'], 'lang': c['lang']}
+    durs = [voice.say(sc['vo'], out / 'assets' / 'vo' / f's{i}.wav', **spk(sc)) for i, sc in enumerate(script['scenes'])]
     total = compose.build(script, durs, out, port=(a.kind == 'short'))
     print(f'duration {total:.1f}s', flush=True)
     if a.kind == 'short' and total > 59:
@@ -65,7 +73,7 @@ def main():
     png = thumb.make(out / 'thumb.png', script.get('thumb') or script['title'], script.get('thumb_kicker', ''), shot)
 
     entry = {'id': None, 'kind': a.kind, 'pillar': script.get('pillar'), 'title': script['title'],
-             'topic': script.get('topic'), 'date': stamp, 'duration': round(total, 1)}
+             'topic': script.get('topic'), 'date': stamp, **{k: (script.get('style') or {}).get(k) for k in ('look', 'format', 'cast')}, 'duration': round(total, 1)}
     if a.no_upload:
         print('no-upload: ', mp4)
         return
