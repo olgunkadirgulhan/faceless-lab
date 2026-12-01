@@ -137,11 +137,19 @@ Already made — the topic and angle MUST be clearly different from all of these
 Return JSON: {{"topic":"...","title":"YouTube title ≤70 chars, honest, searchable","thumb":"2-4 word thumbnail text",
 "thumb_kicker":"1-2 words","thumb_shot":"one SHOT_KEY or empty","description":"3-5 sentences + 3 hashtags",
 "tags":["8-12 tags"],"first_comment":"a question to viewers","scenes":[...]}}"""
-    s = _post(prompt)
+    s = _obj(_post(prompt))
     s = review(s)
     s['pillar'], s['kind'] = pillar, kind
     validate(s)
     return s
+
+
+def _obj(x):
+    while isinstance(x, list) and x:
+        x = x[0]
+    if not isinstance(x, dict):
+        raise RuntimeError(f'Gemini returned non-object: {str(x)[:120]}')
+    return x
 
 
 def review(s):
@@ -152,7 +160,9 @@ any named real channel/creator/person, any Fennec Studio claim not in the facts,
 any misleading title. Keep the same JSON shape and scene count roughly. Return the corrected JSON only.
 {json.dumps(s, ensure_ascii=False)}"""
     try:
-        return _post(prompt, temp=0.2)
+        r = _post(prompt, temp=0.2)
+        r = r[0] if isinstance(r, list) and r and isinstance(r[0], dict) else r
+        return r if isinstance(r, dict) and r.get('scenes') else s
     except Exception as e:  # noqa: BLE001
         print('review skipped:', e)
         return s
