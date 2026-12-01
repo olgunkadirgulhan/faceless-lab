@@ -1,8 +1,9 @@
 name: videos
-# Faceless Lab: Short her gün 17:30 UTC (NY 12:30), uzun video Pzt/Çar/Cum 15:00 UTC (NY 10:00).
+# Faceless Lab: 2 Short/gün 13:00 + 17:30 UTC (NY 08:00/12:30), uzun video Pzt/Çar/Cum 15:00 UTC (NY 10:00).
 # LAUNCH=on değişkeni açılana kadar zamanlı üretim yok (elle çalıştırma her zaman çalışır).
 on:
   schedule:
+    - cron: "0 13 * * *"
     - cron: "30 17 * * *"
     - cron: "0 15 * * 1,3,5"
     - cron: "45 19 * * *"        # yedek (GitHub zamanlayıcı bazen atlar; --auto aynı gün ikinciyi atlar)

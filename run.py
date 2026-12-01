@@ -39,8 +39,9 @@ def main():
     if a.auto:
         if a.kind == 'long' and now.weekday() not in (0, 2, 4):
             print('auto: uzun video günü değil'); return
-        if any(h.get('kind') == a.kind and h.get('id') and h.get('date', '').startswith(now.strftime('%Y%m%d')) for h in history):
-            print('auto: bugün zaten yüklendi'); return
+        done = sum(1 for h in history if h.get('kind') == a.kind and h.get('id') and h.get('date', '').startswith(now.strftime('%Y%m%d')))
+        if done >= (2 if a.kind == 'short' else 1):
+            print('auto: bugünkü kota dolu'); return
     stamp = dt.datetime.utcnow().strftime('%Y%m%d-%H%M')
     out = ROOT / 'output' / f'{a.kind}-{stamp}'
     out.mkdir(parents=True, exist_ok=True)
