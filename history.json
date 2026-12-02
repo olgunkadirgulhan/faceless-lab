@@ -16,5 +16,19 @@
     "topic": "How video loops work in animated shorts",
     "date": "20261201-0932",
     "duration": 47.4
+  },
+  {
+    "id": "UOJP4QEbpaM",
+    "kind": "short",
+    "pillar": "money",
+    "title": "YouTube RPM Myths vs Facts for Faceless Channels",
+    "topic": "YouTube RPM and monetization myths vs facts for faceless channels",
+    "date": "20261202-1437",
+    "look": "neon",
+    "format": "myth_fact",
+    "cast": [
+      "bolt"
+    ],
+    "duration": 45.9
   }
 ]
