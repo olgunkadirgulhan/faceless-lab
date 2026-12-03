@@ -58,5 +58,19 @@
       "hoot"
     ],
     "duration": 60.6
+  },
+  {
+    "id": "nnAsOn-NSZA",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "Before vs After: Fix Your Weak Youtube Shorts Hook Fast",
+    "topic": "How to Fix Boring Hooks in Animated Shorts",
+    "date": "20261203-1902",
+    "look": "pop",
+    "format": "before_after",
+    "cast": [
+      "pip"
+    ],
+    "duration": 38.6
   }
 ]
