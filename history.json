@@ -44,5 +44,19 @@
       "juno"
     ],
     "duration": 67.1
+  },
+  {
+    "id": "k9yVR99jfXo",
+    "kind": "short",
+    "pillar": "tutorial",
+    "title": "How to Make AI Quiz Shorts (Step-by-Step)",
+    "topic": "How to Make a Quiz Short with AI (Step-by-Step)",
+    "date": "20261203-1524",
+    "look": "terminal",
+    "format": "quiz",
+    "cast": [
+      "hoot"
+    ],
+    "duration": 60.6
   }
 ]
