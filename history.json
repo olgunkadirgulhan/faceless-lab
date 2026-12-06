@@ -129,5 +129,20 @@
       "hoot"
     ],
     "duration": 40.0
+  },
+  {
+    "id": "16hfaYkBBkk",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "What Helps Faceless Shorts Hold Attention?",
+    "topic": "Why faceless shorts keep viewers watching",
+    "date": "20261206-0116",
+    "look": "terminal",
+    "format": "hot_take",
+    "cast": [
+      "pip",
+      "nova"
+    ],
+    "duration": 58.8
   }
 ]
