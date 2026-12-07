@@ -158,5 +158,19 @@
       "max"
     ],
     "duration": 74.3
+  },
+  {
+    "id": "ZQugIb2J7K8",
+    "kind": "short",
+    "pillar": "compare",
+    "title": "AI Voice vs Own Voice for Faceless Channels: 3 Voice Mistakes",
+    "topic": "AI Voice vs Own Voice for Faceless Channels",
+    "date": "20261207-0130",
+    "look": "blueprint",
+    "format": "mistakes",
+    "cast": [
+      "bolt"
+    ],
+    "duration": 56.3
   }
 ]
