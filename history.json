@@ -186,5 +186,19 @@
       "juno"
     ],
     "duration": 60.8
+  },
+  {
+    "id": "2G25vSNc_80",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "Why Your AI Story Shorts Lose Viewers (Before vs After Teardown)",
+    "topic": "Before vs After: Teardown of Animated AI Story Script Pacing",
+    "date": "20261208-0546",
+    "look": "neon",
+    "format": "before_after",
+    "cast": [
+      "hoot"
+    ],
+    "duration": 39.4
   }
 ]
