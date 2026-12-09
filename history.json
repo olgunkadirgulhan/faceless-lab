@@ -215,5 +215,19 @@
       "nova"
     ],
     "duration": 47.9
+  },
+  {
+    "id": "FOcqZKKqRJc",
+    "kind": "short",
+    "pillar": "compare",
+    "title": "One Niche vs Multiple Niches for Faceless Channels",
+    "topic": "One Niche vs Multiple Niches for Faceless Channels",
+    "date": "20261209-0421",
+    "look": "terminal",
+    "format": "story",
+    "cast": [
+      "max"
+    ],
+    "duration": 48.7
   }
 ]
