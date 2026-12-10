@@ -243,5 +243,20 @@
       "bolt"
     ],
     "duration": 60.5
+  },
+  {
+    "id": "1Fx4yQ6r0LU",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "Why Comparison Shorts Work (Format Breakdown)",
+    "topic": "Why 'Bigger Than You Think' Comparison Shorts Work (Format Teardown)",
+    "date": "20261210-0705",
+    "look": "blueprint",
+    "format": "hot_take",
+    "cast": [
+      "juno",
+      "hoot"
+    ],
+    "duration": 54.8
   }
 ]
