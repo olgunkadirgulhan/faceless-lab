@@ -286,5 +286,19 @@
       "nova"
     ],
     "duration": 51.2
+  },
+  {
+    "id": "qcnCcs4MJp0",
+    "kind": "short",
+    "pillar": "tutorial",
+    "title": "How to Make 'Bigger Than You Think' Shorts with AI",
+    "topic": "How to make a 'Bigger than you think' comparison Short with AI",
+    "date": "20261212-0614",
+    "look": "paper",
+    "format": "quiz",
+    "cast": [
+      "max"
+    ],
+    "duration": 47.1
   }
 ]
