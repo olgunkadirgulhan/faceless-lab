@@ -300,5 +300,19 @@
       "max"
     ],
     "duration": 47.1
+  },
+  {
+    "id": "ZAc3LCXPOGI",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "Why Faceless Shorts Lose Viewers at the End (Teardown)",
+    "topic": "Faceless Short Ending Teardown (Before vs After)",
+    "date": "20261212-0856",
+    "look": "terminal",
+    "format": "before_after",
+    "cast": [
+      "bolt"
+    ],
+    "duration": 52.6
   }
 ]
