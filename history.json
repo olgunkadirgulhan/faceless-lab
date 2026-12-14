@@ -343,5 +343,19 @@
       "pip"
     ],
     "duration": 55.0
+  },
+  {
+    "id": "HuWYFRAfIUs",
+    "kind": "short",
+    "pillar": "tutorial",
+    "title": "How to Make 'How Long Would It Take?' Shorts with AI",
+    "topic": "How to make 'How Long Would It Take?' animated Shorts with AI",
+    "date": "20261214-0403",
+    "look": "sunset",
+    "format": "checklist",
+    "cast": [
+      "nova"
+    ],
+    "duration": 38.6
   }
 ]
