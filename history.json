@@ -357,5 +357,20 @@
       "nova"
     ],
     "duration": 38.6
+  },
+  {
+    "id": "Tjz-i-Lc6BQ",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "Why Two-Character Dialogue Shorts Work (Format Breakdown)",
+    "topic": "Why two-character dialogue shorts work",
+    "date": "20261214-0710",
+    "look": "neon",
+    "format": "hot_take",
+    "cast": [
+      "max",
+      "bolt"
+    ],
+    "duration": 50.1
   }
 ]
