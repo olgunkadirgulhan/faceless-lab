@@ -386,5 +386,19 @@
       "juno"
     ],
     "duration": 60.0
+  },
+  {
+    "id": "pkGiDSE6qVU",
+    "kind": "short",
+    "pillar": "compare",
+    "title": "AI Voice vs Own Voice: 3 Beginner Mistakes",
+    "topic": "AI Voice vs Own Voice Mistakes for Faceless Channels",
+    "date": "20261215-1450",
+    "look": "terminal",
+    "format": "mistakes",
+    "cast": [
+      "hoot"
+    ],
+    "duration": 48.7
   }
 ]
