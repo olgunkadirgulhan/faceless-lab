@@ -414,5 +414,19 @@
       "pip"
     ],
     "duration": 52.6
+  },
+  {
+    "id": "Ngyh4f9yty8",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "Why Curiosity Gap Scripts Work (Before vs After)",
+    "topic": "Why Curiosity Gap Scripts Work (Before vs After)",
+    "date": "20261216-0809",
+    "look": "blueprint",
+    "format": "before_after",
+    "cast": [
+      "nova"
+    ],
+    "duration": 51.2
   }
 ]
