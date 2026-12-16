@@ -428,5 +428,19 @@
       "nova"
     ],
     "duration": 51.2
+  },
+  {
+    "id": "qTz_dQ6YDJU",
+    "kind": "long",
+    "pillar": "teardown",
+    "title": "Why Countdown Shorts Hold Attention (Format Teardown)",
+    "topic": "Why Countdown Shorts Work (Format Teardown)",
+    "date": "20261216-2230",
+    "look": "sunset",
+    "format": "long",
+    "cast": [
+      "max"
+    ],
+    "duration": 262.2
   }
 ]
