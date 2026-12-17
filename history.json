@@ -442,5 +442,20 @@
       "max"
     ],
     "duration": 262.2
+  },
+  {
+    "id": "BNxDXgwHppg",
+    "kind": "short",
+    "pillar": "money",
+    "title": "Why Faceless Channels Get Denied Monetization",
+    "topic": "Why Faceless Channels Get Denied Monetization",
+    "date": "20261217-0106",
+    "look": "neon",
+    "format": "dialogue",
+    "cast": [
+      "bolt",
+      "juno"
+    ],
+    "duration": 61.8
   }
 ]
