@@ -457,5 +457,19 @@
       "juno"
     ],
     "duration": 61.8
+  },
+  {
+    "id": "KC2drIFUvzs",
+    "kind": "short",
+    "pillar": "compare",
+    "title": "Batching vs Daily Creation for Faceless YouTube Channels",
+    "topic": "Batching vs One-by-One for Faceless Channels",
+    "date": "20261217-1808",
+    "look": "paper",
+    "format": "story",
+    "cast": [
+      "hoot"
+    ],
+    "duration": 60.0
   }
 ]
