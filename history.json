@@ -471,5 +471,19 @@
       "hoot"
     ],
     "duration": 60.0
+  },
+  {
+    "id": "VFtBr5wVAqg",
+    "kind": "short",
+    "pillar": "tutorial",
+    "title": "How to Make Talking Selfie AI Shorts (Pre-Upload Checklist)",
+    "topic": "Talking Selfie AI Shorts Checklist",
+    "date": "20261218-1756",
+    "look": "terminal",
+    "format": "checklist",
+    "cast": [
+      "pip"
+    ],
+    "duration": 47.3
   }
 ]
