@@ -485,5 +485,20 @@
       "pip"
     ],
     "duration": 47.3
+  },
+  {
+    "id": "EQF8p7avEl4",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "Do Quiz Shorts Keep Viewers Watching? Format Breakdown",
+    "topic": "quiz shorts retention format breakdown",
+    "date": "20261218-2117",
+    "look": "pop",
+    "format": "hot_take",
+    "cast": [
+      "nova",
+      "max"
+    ],
+    "duration": 51.6
   }
 ]
