@@ -5,3 +5,4 @@ capture/
 *.mp4
 output/
 __pycache__/
+social/

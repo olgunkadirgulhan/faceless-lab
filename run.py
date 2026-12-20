@@ -6,6 +6,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -85,6 +86,17 @@ def main():
     vid = upload.upload(mp4, script['title'], desc, script.get('tags', [])[:12], privacy, category='27')
     entry['id'] = vid
     print('UPLOADED https://youtu.be/' + vid, flush=True)
+    # 12-20 kullanıcı: Shorts'u arada @fennecvideo IG'ye de at (Pzt/Çar/Cum/Paz akşam Short'u) → social-hub publish.yml 'social-*' artifact'ı alır
+    if a.kind == 'short' and dt.datetime.utcnow().weekday() in (0, 2, 4, 6) and dt.datetime.utcnow().hour >= 17:
+        try:
+            soc = ROOT / 'social'; soc.mkdir(exist_ok=True)
+            shutil.copy(mp4, soc / 'video.mp4')
+            cap = (script['title'] + '\n\n' + (script.get('description', '').split('\n')[0])[:300] +
+                   '\n\n🎬 Made with Fennec Studio, link in bio 👉 fennecvideo.com\n💬 Comment PROMPTS and I\'ll DM you my free prompt pack 🦊')
+            (soc / 'post.json').write_text(json.dumps({'title': 'Faceless Lab: ' + script['title'], 'instagram': cap}, ensure_ascii=False))
+            print('SOCIAL: IG kopyası hazır', flush=True)
+        except Exception as e:  # noqa: BLE001
+            print('social failed:', str(e)[:200])
     if a.kind == 'long':
         try:
             upload.set_thumbnail(vid, png)
