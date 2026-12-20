@@ -556,5 +556,19 @@
       "pip"
     ],
     "duration": 54.1
+  },
+  {
+    "id": "4cQX6sScilc",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "Why Shorts Drop Viewers Mid-Video (Before vs After)",
+    "topic": "Why Shorts Drop Viewers Mid-Video (Before vs After Pacing Teardown)",
+    "date": "20261220-2039",
+    "look": "terminal",
+    "format": "before_after",
+    "cast": [
+      "nova"
+    ],
+    "duration": 53.3
   }
 ]
