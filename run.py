@@ -93,7 +93,7 @@ def main():
             shutil.copy(mp4, soc / 'video.mp4')
             cap = (script['title'] + '\n\n' + (script.get('description', '').split('\n')[0])[:300] +
                    '\n\n🎬 Made with Fennec Studio, link in bio 👉 fennecvideo.com\n💬 Comment PROMPTS and I\'ll DM you my free prompt pack 🦊')
-            (soc / 'post.json').write_text(json.dumps({'title': 'Faceless Lab: ' + script['title'], 'instagram': cap}, ensure_ascii=False))
+            (soc / 'post.json').write_text(json.dumps({'title': 'Faceless Lab: ' + script['title'], 'instagram': cap, 'tiktok': script['title'] + ' 🦊 Made with Fennec Studio: fennecvideo.com #facelessyoutube #aivideo #contentcreator #youtubeshorts'}, ensure_ascii=False))
             print('SOCIAL: IG kopyası hazır', flush=True)
         except Exception as e:  # noqa: BLE001
             print('social failed:', str(e)[:200])
