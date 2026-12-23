@@ -628,5 +628,19 @@
       "nova"
     ],
     "duration": 43.8
+  },
+  {
+    "id": "h3LraBDw5JU",
+    "kind": "long",
+    "pillar": "tutorial",
+    "title": "How to Make AI Story Shorts with Consistent Characters (Step-by-Step)",
+    "topic": "ai animation story",
+    "date": "20261223-2032",
+    "look": "paper",
+    "format": "long",
+    "cast": [
+      "max"
+    ],
+    "duration": 282.9
   }
 ]
