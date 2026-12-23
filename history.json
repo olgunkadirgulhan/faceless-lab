@@ -642,5 +642,19 @@
       "max"
     ],
     "duration": 282.9
+  },
+  {
+    "id": "OSODT8PKLIk",
+    "kind": "short",
+    "pillar": "money",
+    "title": "Faceless Monetization: 3 Myths vs Facts",
+    "topic": "Faceless Channel Monetization Rules: 3 Myths vs Facts",
+    "date": "20261223-2205",
+    "look": "terminal",
+    "format": "myth_fact",
+    "cast": [
+      "bolt"
+    ],
+    "duration": 38.0
   }
 ]
