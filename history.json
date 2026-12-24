@@ -670,5 +670,19 @@
       "juno"
     ],
     "duration": 65.9
+  },
+  {
+    "id": "ZijoTvVD40o",
+    "kind": "short",
+    "pillar": "tutorial",
+    "title": "How to Create 'Can You Guess?' Quiz Shorts with AI (Step-by-Step)",
+    "topic": "How to Create 'Can You Guess?' Quiz Shorts with AI",
+    "date": "20261224-2208",
+    "look": "blueprint",
+    "format": "quiz",
+    "cast": [
+      "hoot"
+    ],
+    "duration": 43.6
   }
 ]
