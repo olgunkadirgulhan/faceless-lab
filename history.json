@@ -698,5 +698,19 @@
       "pip"
     ],
     "duration": 52.8
+  },
+  {
+    "id": "Jf0WU-DKsNc",
+    "kind": "long",
+    "pillar": "compare",
+    "title": "Manual Editing vs AI Video Generation: Faceless Channel Guide",
+    "topic": "Manual Editing vs AI Video Generation for Faceless Channels",
+    "date": "20261225-2025",
+    "look": "neon",
+    "format": "long",
+    "cast": [
+      "nova"
+    ],
+    "duration": 315.2
   }
 ]
