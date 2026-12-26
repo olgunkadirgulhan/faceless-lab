@@ -727,5 +727,19 @@
       "bolt"
     ],
     "duration": 54.8
+  },
+  {
+    "id": "4vN67khCeXY",
+    "kind": "short",
+    "pillar": "compare",
+    "title": "Solo Voice vs Two Characters for Faceless Shorts",
+    "topic": "Solo Voiceover vs Two-Character Dialogue for Faceless Shorts",
+    "date": "20261226-1753",
+    "look": "terminal",
+    "format": "story",
+    "cast": [
+      "juno"
+    ],
+    "duration": 62.6
   }
 ]
