@@ -812,5 +812,19 @@
       "juno"
     ],
     "duration": 41.9
+  },
+  {
+    "id": "n-h1fjJ9WB8",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "Why Block Captions Hurt Shorts Retention (Before vs After)",
+    "topic": "Why Wall-of-Text Captions Drop Viewers (Before vs After)",
+    "date": "20261229-0238",
+    "look": "terminal",
+    "format": "before_after",
+    "cast": [
+      "hoot"
+    ],
+    "duration": 44.5
   }
 ]
