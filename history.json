@@ -841,5 +841,19 @@
       "nova"
     ],
     "duration": 33.9
+  },
+  {
+    "id": "HhHT7ywLlnc",
+    "kind": "short",
+    "pillar": "compare",
+    "title": "15-Second vs 60-Second Shorts: Which Length Works Best?",
+    "topic": "15-Second vs 60-Second Shorts",
+    "date": "20261230-1958",
+    "look": "blueprint",
+    "format": "story",
+    "cast": [
+      "max"
+    ],
+    "duration": 58.7
   }
 ]
