@@ -883,5 +883,20 @@
       "juno"
     ],
     "duration": 48.1
+  },
+  {
+    "id": "TYWpgWp6O2o",
+    "kind": "short",
+    "pillar": "teardown",
+    "title": "Do Question Hooks Actually Work for Shorts? (Format Teardown)",
+    "topic": "how to hook viewers in youtube shorts",
+    "date": "20261231-2018",
+    "look": "paper",
+    "format": "hot_take",
+    "cast": [
+      "hoot",
+      "pip"
+    ],
+    "duration": 45.5
   }
 ]
