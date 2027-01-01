@@ -898,5 +898,19 @@
       "pip"
     ],
     "duration": 45.5
+  },
+  {
+    "id": "JefQBC0IUz4",
+    "kind": "short",
+    "pillar": "money",
+    "title": "AI Channel Monetization: 3 Myths vs Facts",
+    "topic": "AI Animated Channel Monetization Myths vs Facts",
+    "date": "20270101-0057",
+    "look": "terminal",
+    "format": "myth_fact",
+    "cast": [
+      "nova"
+    ],
+    "duration": 54.4
   }
 ]
