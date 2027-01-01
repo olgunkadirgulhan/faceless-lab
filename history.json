@@ -926,5 +926,19 @@
       "max"
     ],
     "duration": 59.7
+  },
+  {
+    "id": "eyYoPJ1FbCE",
+    "kind": "long",
+    "pillar": "teardown",
+    "title": "Why Micro-Mystery Shorts Hold Retention: Format Teardown",
+    "topic": "Why micro-mystery shorts hold retention (faceless format teardown)",
+    "date": "20270101-2136",
+    "look": "blueprint",
+    "format": "long",
+    "cast": [
+      "bolt"
+    ],
+    "duration": 235.2
   }
 ]
