@@ -940,5 +940,19 @@
       "bolt"
     ],
     "duration": 235.2
+  },
+  {
+    "id": "SDcnr0tHeRs",
+    "kind": "short",
+    "pillar": "tutorial",
+    "title": "How to Use Your Own Voice in AI Shorts (Step-by-Step)",
+    "topic": "How to make AI Shorts using your own recorded voice",
+    "date": "20270102-0056",
+    "look": "sunset",
+    "format": "quiz",
+    "cast": [
+      "juno"
+    ],
+    "duration": 45.6
   }
 ]
